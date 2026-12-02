@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrelinhas | Inspiração diária</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Entrelinhas</h1>
+        <p>Pequenas palavras, grandes significados.</p>
+    </header>
+
+    <main>
+        
+       
+
+
+    <nav class="categorias">
+        <button onclick="mostrarCategoria('sabedoria')">
+            Sabedoria
+        </button>
+
+        <button onclick="mostrarCategoria('biblia')">
+            Versículo
+        </button>
+
+        <button onclick="mostrarCategoria('musica')">
+            Música
+        </button>
+    </nav>
+
+    <section class="mensagem">
+
+        <span class="categoria" id="categoria">
+            INSPIRAÇÃO DO DIA
+        </span>
+<p id="data-atual"></p>
+        <h2 id="titulo">Uma palavra para hoje</h2>
+
+        <p id="frase">
+            Não tenha pressa. Flores também precisam de tempo.
+        </p>
+
+        <p id="referencia"></p>
+
+        <button onclick="alternarFavorito()" id="favorito">
+            ♡ Favoritar
+        </button>
+
+        <button onclick="compartilharMensagem()">
+            Compartilhar
+        </button>
+
+    </section>
+
+</main>
+
+    
+
+    <script src="./script.js"></script>
+</body>
+</html>
