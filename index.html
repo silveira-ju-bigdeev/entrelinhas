@@ -9,6 +9,51 @@
 </head>
 <body>
 
+<!-- Folhagem decorativa superior -->
+<svg class="folhagem folhagem-superior"
+     viewBox="0 0 260 330"
+     aria-hidden="true">
+
+    <path class="ramo"
+          d="M18 12 C72 55 72 120 132 174 C166 205 197 246 226 312"/>
+
+    <path class="folha oliva"
+          d="M68 73 C20 64 12 28 17 8 C54 16 76 40 68 73Z"/>
+
+    <path class="folha vinho"
+          d="M91 104 C105 58 145 51 166 59 C151 94 123 111 91 104Z"/>
+
+    <path class="folha terracota"
+          d="M111 137 C61 139 43 108 43 84 C82 86 108 107 111 137Z"/>
+
+    <path class="folha oliva"
+          d="M145 180 C151 135 188 119 211 124 C198 160 173 180 145 180Z"/>
+
+</svg>
+
+<!-- Folhagem lateral -->
+<svg class="folhagem folhagem-lateral"
+     viewBox="0 0 260 330"
+     aria-hidden="true">
+
+    <path class="ramo"
+          d="M240 10 C184 54 185 119 126 174 C92 205 61 246 32 312"/>
+
+    <path class="folha terracota"
+          d="M190 72 C238 63 246 27 241 7 C204 15 182 39 190 72Z"/>
+
+    <path class="folha vinho"
+          d="M167 103 C153 57 113 50 92 58 C107 93 135 110 167 103Z"/>
+
+    <path class="folha oliva"
+          d="M147 136 C197 138 215 107 215 83 C176 85 150 106 147 136Z"/>
+
+    <path class="folha terracota"
+          d="M113 179 C107 134 70 118 47 123 C60 159 85 179 113 179Z"/>
+
+</svg>
+
+
     <header>
         <h1>Entrelinhas</h1>
         <p>Pequenas palavras, grandes significados.</p>
@@ -20,18 +65,42 @@
 
 
     <nav class="categorias">
-        <button onclick="mostrarCategoria('sabedoria')">
-            Sabedoria
-        </button>
+  
+<nav class="categorias" aria-label="Categorias de inspiração">
 
-        <button onclick="mostrarCategoria('biblia')">
-            Versículo
-        </button>
+    <button class="categoria-sabedoria"
+        onclick="mostrarCategoria('sabedoria')">
 
-        <button onclick="mostrarCategoria('musica')">
-            Música
-        </button>
-    </nav>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7.5C9.8 5.8 6.7 5 3 5v14c3.7 0 6.8.8 9 2.5m0-14C14.2 5.8 17.3 5 21 5v14c-3.7 0-6.8.8-9 2.5m0-14v14"/>
+        </svg>
+
+        <span>Sabedoria</span>
+    </button>
+
+    <button class="categoria-biblia"
+        onclick="mostrarCategoria('biblia')">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v18M6 8h12"/>
+        </svg>
+
+        <span>Versículo</span>
+    </button>
+
+    <button class="categoria-musica"
+        onclick="mostrarCategoria('musica')">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V5l12-2v13M9 18c0 1.7-1.6 3-3.5 3S2 20.2 2 18.5 3.6 15.5 5.5 15.5 9 16.3 9 18Zm12-2c0 1.7-1.6 3-3.5 3S14 18.2 14 16.5s1.6-3 3.5-3 3.5.8 3.5 2.5Z"/>
+        </svg>
+
+        <span>Música</span>
+    </button>
+
+</nav>
+
+
 
     <section class="mensagem">
 
@@ -39,7 +108,12 @@
             INSPIRAÇÃO DO DIA
         </span>
 <p id="data-atual"></p>
+
+
+
+
         <h2 id="titulo">Uma palavra para hoje</h2>
+        <p id="artista"></p>
 
         <p id="frase">
             Não tenha pressa. Flores também precisam de tempo.
@@ -54,8 +128,44 @@
         <button onclick="compartilharMensagem()">
             Compartilhar
         </button>
+        <a id="ouvir-musica"
+   href="#"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="botao-musica"
+   hidden>
+   ▶ Ouvir música
+</a>
 
     </section>
+    <section class="secao-calendario">
+    <h3>Revisitar inspirações</h3>
+    <p>Escolha uma data e relembre uma mensagem especial.</p>
+
+    <div class="controles-calendario">
+        <input
+            type="date"
+            id="data-consulta"
+            aria-label="Escolha uma data anterior"
+        >
+
+        <button
+            type="button"
+            onclick="consultarData()"
+            id="btn-consultar"
+        >
+            Ver mensagem
+        </button>
+    </div>
+
+    <button
+        type="button"
+        onclick="voltarParaHoje()"
+        id="btn-hoje"
+    >
+        Voltar para hoje
+    </button>
+</section>
 
 </main>
 
