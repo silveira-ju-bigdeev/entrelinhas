@@ -421,7 +421,6 @@ function atualizarBotaoFavorito() {
 }
 
 // Compartilha a mensagem
-function compartilharMensagem() {
    // Compartilha a mensagem pelo WhatsApp
 function compartilharMensagem() {
     if (!conteudoAtual) return;
