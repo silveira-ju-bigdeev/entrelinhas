@@ -1,0 +1,853 @@
+
+/* ENTRELINHAS — identidade visual editorial */
+
+:root {
+    --marfim: #F2EEE7;
+    --marfim-claro: #FBF8F2;
+    --vinho: #713F46;
+    --vinho-escuro: #593039;
+    --oliva: #68745B;
+    --oliva-escuro: #4F5D45;
+    --terracota: #B47761;
+    --terracota-escuro: #965B49;
+    --dourado: #C5A46A;
+    --texto: #343633;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--texto);
+    background:
+        radial-gradient(
+            ellipse at 12% 8%,
+            rgba(197,164,106,.13),
+            transparent 28rem
+        ),
+        radial-gradient(
+            ellipse at 92% 78%,
+            rgba(180,119,97,.10),
+            transparent 30rem
+        ),
+        var(--marfim);
+    overflow-x: hidden;
+}
+
+/* CABEÇALHO */
+
+header {
+    text-align: center;
+    padding: 54px 20px 28px;
+    position: relative;
+}
+
+header h1 {
+    color: var(--vinho);
+    font-size: clamp(42px, 6vw, 66px);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+header p {
+    margin-top: 12px;
+    color: var(--oliva-escuro);
+    font-size: clamp(15px, 2vw, 19px);
+    font-style: italic;
+}
+
+header::after {
+    content: "";
+    display: block;
+    width: min(240px, 48vw);
+    height: 1px;
+    margin: 25px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--dourado),
+        transparent
+    );
+}
+
+/* ÁREA PRINCIPAL */
+
+main {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    padding: 22px 24px 64px;
+}
+
+/* NAVEGAÇÃO DAS CATEGORIAS */
+
+.categorias {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+    padding: 8px 0 4px;
+}
+
+.categorias button {
+    min-width: 150px;
+    padding: 14px 25px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--oliva);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(52,54,51,.08);
+    transition: transform 180ms ease,
+                box-shadow 180ms ease,
+                background 180ms ease;
+}
+
+.categorias button:nth-child(2) {
+    background: var(--vinho);
+}
+
+.categorias button:nth-child(3) {
+    background: var(--terracota);
+}
+
+.categorias button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(52,54,51,.14);
+    background: var(--oliva-escuro);
+}
+
+.categorias button:nth-child(2):hover {
+    background: var(--vinho-escuro);
+}
+
+.categorias button:nth-child(3):hover {
+    background: var(--terracota-escuro);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 4px;
+}
+
+/* CARTÃO DE MENSAGENS */
+
+.mensagem {
+    position: relative;
+    left: 0px;
+    margin: 0 auto;
+    isolation: isolate;
+    width: min(760px, 100%);
+    padding: 52px 46px 44px;
+    text-align: center;
+    background: linear-gradient(
+        145deg,
+        #FFFCF7,
+        #F8F3EA
+    );
+    border: 1px solid rgba(197,164,106,.65);
+    border-radius: 24px;
+    box-shadow:
+        0 18px 45px rgba(73,57,43,.10),
+        inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.mensagem::before,
+.mensagem::after {
+    position: absolute;
+    z-index: -1;
+    color: rgba(104,116,91,.12);
+    font-size: 68px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.mensagem::before {
+    content: "❧";
+    top: 14px;
+    right: 24px;
+    transform: rotate(-18deg);
+}
+
+.mensagem::after {
+    content: "❧";
+    bottom: 12px;
+    left: 24px;
+    transform: rotate(162deg);
+}
+
+/* CATEGORIA E DATA */
+
+.categoria {
+    display: inline-block;
+    color: var(--vinho);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+}
+
+#data-atual {
+    margin: 13px 0 24px;
+    color: #9A7952;
+    font-size: 14px;
+}
+
+/* TÍTULO E CONTEÚDO */
+
+.mensagem h2 {
+    margin: 0 0 12px;
+    color: var(--oliva-escuro);
+    font-size: clamp(27px, 4vw, 35px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+#artista {
+    margin: 0 0 20px;
+    color: var(--vinho);
+    font-size: 17px;
+    font-style: italic;
+}
+
+#frase {
+    max-width: 560px;
+    margin: 0 auto 24px;
+    color: #393A35;
+    font-size: clamp(19px, 2.5vw, 23px);
+    line-height: 1.65;
+}
+
+#referencia {
+    margin: 0 0 28px;
+    color: #9A7952;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+}
+
+/* BOTÕES DE INTERAÇÃO */
+
+.mensagem button,
+.botao-musica {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    margin: 5px 4px;
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 999px;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(52,54,51,.08);
+    transition: transform 180ms ease,
+                box-shadow 180ms ease,
+                background 180ms ease;
+}
+
+#favorito {
+    background: var(--oliva);
+}
+
+#favorito:hover {
+    background: var(--oliva-escuro);
+}
+
+.mensagem button:not(#favorito) {
+    background: var(--vinho);
+}
+
+.mensagem button:not(#favorito):hover {
+    background: var(--vinho-escuro);
+}
+
+.botao-musica {
+    background: var(--terracota);
+}
+
+.botao-musica:hover {
+    background: var(--terracota-escuro);
+}
+
+.mensagem button:hover,
+.botao-musica:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(52,54,51,.15);
+}
+
+.botao-musica[hidden] {
+    display: none;
+}
+
+/* RODAPÉ */
+
+footer {
+    width: 100%;
+    padding: 22px 18px;
+    color: #F8F3EA;
+    background: var(--oliva-escuro);
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* ADAPTAÇÃO PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 38px 16px 20px;
+    }
+
+    header h1 {
+        font-size: 42px;
+    }
+
+    main {
+        gap: 20px;
+        padding: 16px 15px 40px;
+    }
+
+    .categorias {
+        gap: 9px;
+    }
+
+    .categorias button {
+        min-width: 0;
+        padding: 12px 17px;
+        font-size: 15px;
+    }
+
+    .mensagem {
+        padding: 39px 20px 32px;
+        border-radius: 20px;
+    }
+
+    .mensagem::before {
+        top: 10px;
+        right: 12px;
+        font-size: 48px;
+    }
+
+    .mensagem::after {
+        bottom: 8px;
+        left: 12px;
+        font-size: 48px;
+    }
+
+    .mensagem h2 {
+        font-size: 26px;
+    }
+
+    #frase {
+        font-size: 19px;
+        line-height: 1.55;
+    }
+
+    .mensagem button,
+    .botao-musica {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ÍCONES DAS CATEGORIAS */
+
+.categorias button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+}
+
+.categorias button svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* CORES DAS CATEGORIAS */
+
+.categoria-sabedoria {
+    background-color: #68745B;
+}
+
+.categoria-biblia {
+    background-color: #713F46;
+}
+
+.categoria-musica {
+    background-color: #B47761;
+}
+
+/* FOLHAGENS BOTÂNICAS */
+
+.folhagem {
+    position: fixed;
+    z-index: -1;
+    width: clamp(125px, 18vw, 245px);
+    height: auto;
+    opacity: 0.78;
+    pointer-events: none;
+}
+
+.folhagem-superior {
+    top: 0;
+    left: 0;
+}
+
+.folhagem-lateral {
+    right: 0;
+    bottom: 34px;
+}
+
+.ramo {
+    fill: none;
+    stroke: #8B7650;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.folha {
+    stroke: rgba(70, 55, 43, 0.18);
+    stroke-width: 1;
+}
+
+.folha.oliva {
+    fill: #68745B;
+}
+
+.folha.vinho {
+    fill: #713F46;
+}
+
+.folha.terracota {
+    fill: #B47761;
+}
+
+/* ADAPTAÇÃO PARA CELULARES */
+
+@media (max-width: 600px) {
+    .folhagem {
+        width: 112px;
+        opacity: 0.42;
+    }
+
+    .folhagem-lateral {
+        right: -25px;
+        bottom: 65px;
+    }
+
+    .categorias button {
+        gap: 7px;
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+
+    .categorias button svg {
+        width: 19px;
+        height: 19px;
+    }
+}
+
+/* CALENDÁRIO DE INSPIRAÇÕES */
+
+.calendario-consulta {
+    width: min(90%, 420px);
+    margin: 22px auto 28px;
+    padding: 20px 24px;
+    background: rgba(255, 252, 246, 0.75);
+    border: 1px solid #D8B995;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(92, 68, 53, 0.06);
+}
+
+.calendario-consulta label {
+    display: block;
+    margin-bottom: 14px;
+    color: #713F46;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.calendario-consulta label span {
+    color: #B77A61;
+    margin-right: 5px;
+}
+
+.controles-calendario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#data-consulta {
+    padding: 11px 12px;
+    border: 1px solid #B9B99B;
+    border-radius: 10px;
+    background: #F8F4EC;
+    color: #4F5D43;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#data-consulta:focus {
+    outline: 2px solid #B77A61;
+    outline-offset: 3px;
+}
+
+#btn-consultar {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 25px;
+    background: #713F46;
+    color: #FFFDF8;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#btn-consultar:hover {
+    background: #89545A;
+    transform: translateY(-2px);
+}
+
+#btn-hoje {
+    margin-top: 13px;
+    padding: 7px 12px;
+    border: none;
+    background: transparent;
+    color: #68745B;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#btn-hoje:hover {
+    color: #B77A61;
+    text-decoration: underline;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 600px) {
+    .calendario-consulta {
+        width: 88%;
+        padding: 17px 14px;
+    }
+
+    .controles-calendario {
+        flex-direction: column;
+    }
+
+    #data-consulta,
+    #btn-consultar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* CALENDÁRIO DE INSPIRAÇÕES */
+
+.calendario-consulta {
+    width: min(90%, 420px);
+    margin: 22px auto 28px;
+    padding: 20px 24px;
+    background: rgba(255, 252, 246, 0.75);
+    border: 1px solid #D8B995;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(92, 68, 53, 0.06);
+}
+
+.calendario-consulta label {
+    display: block;
+    margin-bottom: 14px;
+    color: #713F46;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.calendario-consulta label span {
+    color: #B77A61;
+    margin-right: 5px;
+}
+
+.controles-calendario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#data-consulta {
+    padding: 11px 12px;
+    border: 1px solid #B9B99B;
+    border-radius: 10px;
+    background: #F8F4EC;
+    color: #4F5D43;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#data-consulta:focus {
+    outline: 2px solid #B77A61;
+    outline-offset: 3px;
+}
+
+#btn-consultar {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 25px;
+    background: #713F46;
+    color: #FFFDF8;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#btn-consultar:hover {
+    background: #89545A;
+    transform: translateY(-2px);
+}
+
+#btn-hoje {
+    margin-top: 13px;
+    padding: 7px 12px;
+    border: none;
+    background: transparent;
+    color: #68745B;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#btn-hoje:hover {
+    color: #B77A61;
+    text-decoration: underline;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 600px) {
+    .calendario-consulta {
+        width: 88%;
+        padding: 17px 14px;
+    }
+
+    .controles-calendario {
+        flex-direction: column;
+    }
+
+    #data-consulta,
+    #btn-consultar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* Refinamento do botão voltar para hoje */
+
+.calendario-consulta #btn-hoje {
+    background: transparent !important;
+    color: #68745B;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    padding: 9px 16px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.calendario-consulta #btn-hoje:hover {
+    background: #F0EAE0 !important;
+    color: #713F46;
+    border-color: #D8B995;
+    text-decoration: none;
+}
+/* Seção independente do calendário */
+.secao-calendario {
+    width: 100%;
+    max-width: 360px;
+    margin: 30px auto 40px;
+    padding: 30px;
+    text-align: center;
+    background: #f8f4ec;
+    border: 1px solid #d8bd98;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(80, 60, 45, 0.07);
+}
+
+.secao-calendario h3 {
+    color: #75434a;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.secao-calendario p {
+    color: #6b7058;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+.controles-calendario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.controles-calendario input {
+    padding: 12px;
+    border: 1px solid #a5a98d;
+    border-radius: 10px;
+    background: #fffdf8;
+    color: #4f5d43;
+    font-size: 15px;
+}
+
+.secao-calendario button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 25px;
+    background: #75434a;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.secao-calendario button:hover {
+    background: #a76f5b;
+}
+
+#btn-hoje {
+    margin-top: 15px;
+    background: #6b755d;
+}
+#btn-hoje {
+    color: #ffffff;
+    background-color: #6b765d;
+}
+/* Calendário compacto */
+.secao-calendario {
+    max-width: 430px;
+    width: 100%;
+    margin: 35px auto;
+    padding: 22px 25px;
+    box-sizing: border-box;
+    border-radius: 22px;
+}
+
+.secao-calendario h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.secao-calendario p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.controles-calendario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.controles-calendario input {
+    width: 145px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+#btn-consultar {
+    padding: 11px 20px;
+    font-size: 14px;
+}
+
+#btn-hoje {
+    display: block;
+    margin: 12px auto 0;
+    padding: 7px 15px;
+    font-size: 12px;
+    background: transparent;
+    color: #75434a;
+    border: 1px solid #d8b99a;
+    box-shadow: none;
+}
+
+
+
+
+
+/* Ajuste para telas menores */
+@media (max-width: 850px) {
+    main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+}
+
+    .mensagem,
+    .secao-calendario {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    
+    }
+}
+/* Ajuste vertical do calendário */
+.secao-calendario {
+    position: relative;
+    
+}
