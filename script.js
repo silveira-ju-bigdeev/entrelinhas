@@ -422,22 +422,105 @@ function atualizarBotaoFavorito() {
 
 // Compartilha a mensagem
 function compartilharMensagem() {
+   // Compartilha a mensagem pelo WhatsApp
+function compartilharMensagem() {
     if (!conteudoAtual) return;
 
-    const texto = `${conteudoAtual.titulo}\n\n${conteudoAtual.frase}\n\n${conteudoAtual.referencia}\n\nEntrelinhas`;
+    const linkSite = "https://silveira-ju-bigdeev.github.io/entrelinhas/";
 
-    if (navigator.share) {
-        navigator.share({
-            title: "Entrelinhas",
-            text: texto
-        }).catch(() => {});
-    } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(texto)
-            .then(() => alert("Mensagem copiada para compartilhar!"))
-            .catch(() => alert("Não foi possível copiar a mensagem."));
-    } else {
-        alert(texto);
+    const texto = `${conteudoAtual.titulo}
+
+${conteudoAtual.frase}
+
+${conteudoAtual.referencia}
+
+Uma inspiração do Entrelinhas.
+Acesse: ${linkSite}`;
+
+    const linkWhatsApp = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+
+    window.open(linkWhatsApp, "_blank");
+}
+
+
+// Cria um cartão visual para compartilhar
+function gerarCartaoImagem() {
+    if (!conteudoAtual) return;
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = 1080;
+    canvas.height = 1350;
+
+    // Fundo marfim
+    ctx.fillStyle = "#F2EEE7";
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    // Moldura dourada
+    ctx.strokeStyle = "#C5A46A";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(65, 65, 950, 1220);
+
+    // Nome do projeto
+    ctx.fillStyle = "#713F46";
+    ctx.textAlign = "center";
+    ctx.font = "bold 58px Georgia";
+    ctx.fillText("Entrelinhas", 540, 230);
+
+    // Pequena linha decorativa
+    ctx.strokeStyle = "#C5A46A";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(330, 285);
+    ctx.lineTo(750, 285);
+    ctx.stroke();
+
+    // Título da inspiração
+    ctx.fillStyle = "#68745B";
+    ctx.font = "bold 48px Georgia";
+    ctx.fillText(conteudoAtual.titulo, 540, 440);
+
+    // Frase com quebra automática
+    ctx.fillStyle = "#343633";
+    ctx.font = "38px Georgia";
+
+    const palavras = conteudoAtual.frase.split(" ");
+    let linha = "";
+    let y = 590;
+    const larguraMaxima = 820;
+
+    palavras.forEach(palavra => {
+        const teste = linha + palavra + " ";
+
+        if (ctx.measureText(teste).width > larguraMaxima) {
+            ctx.fillText(linha, 540, y);
+            linha = palavra + " ";
+            y += 65;
+        } else {
+            linha = teste;
+        }
+    });
+
+    if (linha) {
+        ctx.fillText(linha, 540, y);
     }
+
+    // Referência
+    ctx.fillStyle = "#9A7952";
+    ctx.font = "italic 28px Georgia";
+    ctx.fillText(conteudoAtual.referencia, 540, 1080);
+
+    // Assinatura
+    ctx.fillStyle = "#68745B";
+    ctx.font = "italic 27px Georgia";
+    ctx.fillText("Pequenas palavras, grandes significados.", 540, 1170);
+
+    // Baixar imagem
+    const link = document.createElement("a");
+    link.download = "inspiracao-entrelinhas.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
 }
 
 // Inicialização do site
